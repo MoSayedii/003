@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مستر محمد سيد | اختبار محور التربوي - نموذج 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF8F1;
+  --paper-line:#E6E0CE;
+  --card:#FFFFFF;
+  --ink:#1D2B28;
+  --ink-soft:#5B6B65;
+  --accent:#1F6F5C;
+  --accent-soft:#E4F0EC;
+  --margin:#C1443A;
+  --gold:#C99A3B;
+  --good:#1F6F5C;
+  --bad:#C1443A;
+  --shadow: 0 10px 30px rgba(29,43,40,.08);
+  --radius: 18px;
+}
+[data-theme="dark"]{
+  --paper:#0E1613;
+  --paper-line:#20302A;
+  --card:#16211D;
+  --ink:#ECE7DA;
+  --ink-soft:#96A39C;
+  --accent:#3FBE9E;
+  --accent-soft:#173029;
+  --margin:#E06A5E;
+  --gold:#D9AE5C;
+  --good:#3FBE9E;
+  --bad:#E06A5E;
+  --shadow: 0 10px 30px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Tajawal',sans-serif;
+  min-height:100vh;
+  transition:background .35s ease,color .35s ease;
+  background-image:
+    linear-gradient(var(--paper-line) 1px, transparent 1px);
+  background-size: 100% 42px;
+}
+h1,h2,h3,.display{font-family:'Cairo',sans-serif;}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 90px;}
+
+/* ===== Header ===== */
+header.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:14px;margin-bottom:26px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:14px;}
+.stamp{
+  width:88px;height:88px;border-radius:50%;
+  border:3px dashed var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cairo',sans-serif;font-weight:900;font-size:15px;
+  color:var(--accent);flex:none;transform:rotate(-6deg);
+  background:var(--accent-soft);text-align:center;line-height:1.3;
+}
+.brand-text .name{font-family:'Cairo',sans-serif;font-weight:900;font-size:24px;line-height:1.1;}
+.brand-text .by{font-size:12.5px;color:var(--ink-soft);margin-top:3px;}
+.top-actions{display:flex;gap:10px;align-items:center;}
+.icon-btn{
+  width:44px;height:44px;border-radius:50%;border:1.5px solid var(--paper-line);
+  background:var(--card);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;box-shadow:var(--shadow);transition:.2s;font-size:19px;
+}
+.icon-btn:hover{transform:translateY(-2px);}
+
+/* ===== Home ===== */
+.hero{
+  text-align:center;margin:10px 0 34px;
+}
+.hero-logo{
+  width:clamp(140px,22vw,200px);height:clamp(140px,22vw,200px);
+  border-radius:50%;margin:0 auto 22px;
+  border:4px dashed var(--accent);
+  background:var(--accent-soft);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cairo',sans-serif;font-weight:900;
+  font-size:clamp(18px,3vw,26px);color:var(--accent);
+  transform:rotate(-4deg);box-shadow:var(--shadow);text-align:center;
+}
+.hero .eyebrow{
+  display:inline-block;font-family:'Cairo',sans-serif;font-weight:700;font-size:13px;
+  color:var(--accent);background:var(--accent-soft);padding:6px 16px;border-radius:30px;
+  letter-spacing:.5px;margin-bottom:14px;
+}
+.hero h1{font-size:clamp(24px,4vw,34px);margin:0 0 10px;font-weight:900;}
+.hero p{color:var(--ink-soft);max-width:560px;margin:0 auto;font-size:15.5px;line-height:1.9;}
+
+.info-card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:24px 22px;margin-bottom:24px;border-inline-end:5px solid var(--margin);
+}
+.info-card ul{margin:0;padding-inline-start:20px;line-height:2.1;font-size:14.5px;color:var(--ink-soft);}
+.info-card b{color:var(--ink);}
+.start-wrap{text-align:center;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:15px;
+  padding:14px 30px;border-radius:12px;border:none;cursor:pointer;
+  background:var(--accent);color:#fff;transition:.2s;
+}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px);}
+.btn.ghost{background:transparent;border:2px solid var(--accent);color:var(--accent);}
+.btn.small{padding:10px 18px;font-size:13.5px;}
+.btn.full{width:100%;}
+
+/* ===== Quiz screen ===== */
+.quiz-head{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap;
+}
+.quiz-title{font-family:'Cairo',sans-serif;font-weight:900;font-size:20px;}
+.progress-wrap{flex:1;min-width:180px;}
+.progress-bar{height:8px;background:var(--paper-line);border-radius:20px;overflow:hidden;}
+.progress-fill{height:100%;background:var(--accent);border-radius:20px;transition:width .3s;}
+.progress-label{font-size:12.5px;color:var(--ink-soft);margin-top:6px;}
+
+.timer{
+  position:relative;width:64px;height:64px;flex:none;
+}
+.timer svg{transform:rotate(-90deg);width:64px;height:64px;}
+.timer circle{fill:none;stroke-width:6;}
+.timer .bg{stroke:var(--paper-line);}
+.timer .fg{stroke:var(--good);stroke-linecap:round;transition:stroke-dashoffset 1s linear, stroke .3s;}
+.timer .num{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:17px;
+}
+
+.q-card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:30px 26px;border-inline-end:6px solid var(--margin);position:relative;margin-bottom:20px;
+}
+.q-num{
+  font-family:'Cairo',sans-serif;font-weight:900;color:var(--gold);font-size:13px;margin-bottom:10px;
+  letter-spacing:.5px;
+}
+.q-text{font-size:19px;font-weight:700;line-height:1.85;margin-bottom:24px;}
+.options{display:grid;gap:12px;}
+.opt{
+  display:flex;align-items:center;gap:12px;text-align:right;
+  padding:14px 16px;border-radius:12px;border:1.6px solid var(--paper-line);
+  background:var(--paper);cursor:pointer;font-size:15.5px;font-weight:500;transition:.15s;
+}
+.opt:hover{border-color:var(--accent);}
+.opt .bullet{
+  width:26px;height:26px;border-radius:50%;border:1.6px solid var(--ink-soft);
+  display:flex;align-items:center;justify-content:center;flex:none;font-size:12.5px;
+  font-family:'Cairo',sans-serif;font-weight:800;color:var(--ink-soft);
+}
+.opt.correct{background:var(--accent-soft);border-color:var(--good);}
+.opt.correct .bullet{background:var(--good);border-color:var(--good);color:#fff;}
+.opt.wrong{background:rgba(193,68,58,.08);border-color:var(--bad);}
+.opt.wrong .bullet{background:var(--bad);border-color:var(--bad);color:#fff;}
+.opt.disabled{cursor:default;}
+
+.explain{
+  margin-top:20px;padding:16px 18px;border-radius:12px;background:var(--accent-soft);
+  border-inline-start:4px solid var(--accent);font-size:14.5px;line-height:1.9;
+  display:none;
+}
+.explain b{font-family:'Cairo',sans-serif;color:var(--accent);}
+.explain.show{display:block;}
+
+.quiz-actions{display:flex;justify-content:space-between;align-items:center;gap:14px;}
+.quit-link{color:var(--ink-soft);font-size:13.5px;cursor:pointer;text-decoration:underline;}
+
+/* ===== Results ===== */
+.results{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:36px 26px;text-align:center;border-inline-end:6px solid var(--margin);
+}
+.score-stamp{
+  width:150px;height:150px;border-radius:50%;margin:0 auto 20px;
+  border:4px dashed var(--gold);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;transform:rotate(-4deg);
+  font-family:'Cairo',sans-serif;
+}
+.score-stamp .pct{font-size:36px;font-weight:900;color:var(--accent);}
+.score-stamp .word{font-size:13px;font-weight:800;color:var(--gold);margin-top:2px;}
+.stats-row{display:flex;justify-content:center;gap:26px;margin:22px 0 30px;flex-wrap:wrap;}
+.stat{text-align:center;}
+.stat .n{font-family:'Cairo',sans-serif;font-weight:900;font-size:24px;}
+.stat .l{font-size:12.5px;color:var(--ink-soft);}
+.stat.good .n{color:var(--good);}
+.stat.bad .n{color:var(--bad);}
+.res-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;}
+.res-actions .btn{width:auto;padding:13px 26px;}
+
+.review{margin-top:34px;text-align:right;}
+.review h3{font-family:'Cairo',sans-serif;margin-bottom:14px;}
+.rev-item{
+  background:var(--paper);border-radius:12px;padding:16px 18px;margin-bottom:10px;
+  border-inline-end:4px solid var(--paper-line);
+}
+.rev-item.ok{border-inline-end-color:var(--good);}
+.rev-item.no{border-inline-end-color:var(--bad);}
+.rev-item .rq{font-weight:700;margin-bottom:8px;}
+.rev-item .ra{font-size:13.5px;color:var(--ink-soft);margin-bottom:4px;}
+.rev-item .re{font-size:13.5px;line-height:1.8;margin-top:8px;background:var(--card);padding:10px 12px;border-radius:8px;}
+
+footer{
+  text-align:center;color:var(--ink-soft);font-size:12.5px;margin-top:50px;
+}
+
+.hidden{display:none !important;}
+
+.home-float{
+  position:fixed;bottom:22px;right:22px;z-index:50;
+  background:var(--card);color:var(--accent);width:60px;height:60px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);
+  cursor:pointer;border:2px solid var(--accent);font-size:26px;transition:.2s;
+}
+.home-float:hover{transform:scale(1.08);background:var(--accent);color:#fff;}
+
+@media(max-width:560px){
+  .q-text{font-size:16.5px;}
+  .q-card{padding:20px 16px;}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="stamp">مستر<br>محمد سيد</div>
+      <div class="brand-text">
+        <div class="name">مستر محمد سيد</div>
+        <div class="by">تسريبات لغة عربية لغير التخصص</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="icon-btn" id="themeBtn" title="الوضع الليلي / النهاري">🌙</div>
+    </div>
+  </header>
+
+  <!-- HOME -->
+  <section id="homeView">
+    <div class="hero">
+      <div class="hero-logo">التربوي</div>
+      <span class="eyebrow">اختبار محاكي — محور التربوي</span>
+      <h1>اختبر نفسك في محور التربوي</h1>
+      <p>اختبار من 20 سؤالًا في محور التربوي: التفكير الناقد، الإحصاء التربوي، استراتيجيات التدريس الحديثة، نظريات النمو والشخصية، أنماط التعلم والموهبة، مع تصحيح تلقائي وشرح فوري لكل إجابة، والوقت الإجمالي للاختبار 8 دقائق فقط.</p>
+    </div>
+
+    <div class="info-card">
+      <ul>
+        <li><b>عدد الأسئلة:</b> 20 سؤالًا</li>
+        <li><b>الوقت الإجمالي للاختبار:</b> 8 دقائق (24 ثانية لكل سؤال)</li>
+        <li>تظهر الإجابة الصحيحة والشرح فور اختيارك للإجابة</li>
+        <li>يمكنك مراجعة كل إجاباتك في نهاية الاختبار</li>
+      </ul>
+    </div>
+
+    <div class="start-wrap">
+      <button class="btn" id="startBtn">ابدأ الاختبار الآن</button>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quizView" class="hidden">
+    <div class="quiz-head">
+      <div>
+        <div class="quiz-title">اختبار محور التربوي - نموذج 3</div>
+        <div class="progress-wrap">
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-label" id="progressLabel"></div>
+        </div>
+      </div>
+      <div class="timer">
+        <svg viewBox="0 0 64 64">
+          <circle class="bg" cx="32" cy="32" r="27"></circle>
+          <circle class="fg" id="timerRing" cx="32" cy="32" r="27"></circle>
+        </svg>
+        <div class="num" id="timerNum">24</div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num" id="qNum">السؤال ١ من ٢٠</div>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="qOptions"></div>
+      <div class="explain" id="qExplain"></div>
+    </div>
+
+    <div class="quiz-actions">
+      <span class="quit-link" id="quitLink">إنهاء الاختبار والعودة للرئيسية</span>
+      <button class="btn small" id="nextBtn" style="display:none;">السؤال التالي ←</button>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="resultsView" class="hidden">
+    <div class="results">
+      <div class="score-stamp">
+        <div class="pct" id="scorePct">0%</div>
+        <div class="word" id="scoreWord">نتيجتك</div>
+      </div>
+      <h2 id="resTitle" style="font-family:'Cairo',sans-serif;">نتيجتك في اختبار محور التربوي - نموذج 3</h2>
+      <div class="stats-row">
+        <div class="stat good"><div class="n" id="statCorrect">0</div><div class="l">إجابات صحيحة</div></div>
+        <div class="stat bad"><div class="n" id="statWrong">0</div><div class="l">إجابات خاطئة</div></div>
+        <div class="stat"><div class="n" id="statSkip">0</div><div class="l">بدون إجابة</div></div>
+      </div>
+      <div class="res-actions">
+        <button class="btn small" id="retryBtn">إعادة الاختبار</button>
+        <button class="btn small ghost" id="homeBtn">العودة للرئيسية</button>
+      </div>
+
+      <div class="review" id="reviewList"></div>
+    </div>
+  </section>
+
+  <footer>مستر محمد سيد — اختبارات محور التربوي © جميع الحقوق محفوظة</footer>
+</div>
+
+<div class="home-float" id="homeFloat" title="العودة للصفحة الرئيسية">🏠</div>
+
+<script>
+/* ================= THEME ================= */
+const themeBtn = document.getElementById('themeBtn');
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+}
+setTheme('light');
+themeBtn.addEventListener('click', ()=>{
+  const cur = document.documentElement.getAttribute('data-theme');
+  setTheme(cur === 'dark' ? 'light' : 'dark');
+});
+
+/* ================= DATA (الأسئلة من 21 إلى 40) ================= */
+const QUESTIONS = [{"q": "طلب معلم من طلابه في مادة الدراسات الاجتماعية أن يقارنوا بين مصدرين إخباريين يتناولان نفس الحدث التاريخي، وأن يحددوا أيهما أكثر مصداقية بناءً على الأدلة المذكورة وتوثيق المعلومات فيه، بدلاً من قبول أي منهما دون تمحيص. أي مهارة من مهارات التفكير الناقد يتدرب عليها الطلاب في هذا الموقف؟", "options": ["التفسير", "التقييم", "الاستنتاج", "التواصل"], "c": 1, "e": "التقييم هو القدرة على تقييم مدى موثوقية ومصداقية المعلومات والمصادر، وهو ما يمارسه الطلاب هنا عند مقارنتهم بين مصدرين وتحديد أيهما أكثر مصداقية بناءً على الأدلة والتوثيق."}, {"q": "أراد باحث تربوي دراسة العلاقة بين درجات الطلاب في اختبار القدرات ودرجاتهم في اختبار التحصيل الدراسي، وكانت البيانات كمية مستمرة، فاستخدم مقياساً إحصائياً لتحديد قوة واتجاه هذه العلاقة الخطية بين المتغيرين. أي معامل إحصائي يناسب هذا الموقف؟", "options": ["معامل ارتباط بيرسون", "معامل ارتباط فاي", "معامل الصعوبة", "معامل التمييز"], "c": 0, "e": "معامل ارتباط بيرسون يستخدم لقياس قوة واتجاه العلاقة الخطية بين متغيرين كميين مستمرين، وهو المقياس المناسب لدراسة العلاقة بين درجات اختبار القدرات واختبار التحصيل."}, {"q": "لاحظ معلم عند تحليل نتائج أحد أسئلة الاختبار أن عدد الطلاب من الفئة الدنيا (ضعاف التحصيل) الذين أجابوا إجابة صحيحة عن هذا السؤال كان أكبر من عدد الطلاب من الفئة العليا (متفوقي التحصيل) الذين أجابوا عنه إجابة صحيحة. ماذا يجب أن يفعل المعلم مع هذا السؤال بناءً على مبادئ معامل التمييز؟", "options": ["يقبل السؤال لأنه متوسط الصعوبة", "يعدل صياغة السؤال فقط", "يستبعد السؤال لأن معامل تمييزه سالب", "يكرر السؤال في اختبار قادم دون تغيير"], "c": 2, "e": "عندما يكون عدد الذين أجابوا إجابة صحيحة من الفئة الدنيا أكبر من عدد الذين أجابوا إجابة صحيحة من الفئة العليا، يكون معامل التمييز سالباً، وهذا يعني أن الفقرة ذات تمييز عكسي ويجب استبعادها من الاختبار."}, {"q": "وجد معلمان أن متوسط درجات طلابهما في اختبار واحد متساوٍ تماماً، إلا أن درجات طلاب الفصل الأول كانت متقاربة جداً من المتوسط، بينما تباعدت درجات طلاب الفصل الثاني بشكل كبير عن المتوسط بين درجات مرتفعة جداً ومنخفضة جداً. أي مقياس إحصائي يوضح هذا الفرق بين الفصلين رغم تساوي المتوسط؟", "options": ["الوسيط", "المنوال", "الانحراف المعياري", "المدى فقط دون غيره"], "c": 2, "e": "الانحراف المعياري هو مقياس تشتت يوضح مدى ابتعاد القيم عن متوسطها الحسابي، فكلما زاد التشتت زاد الانحراف المعياري، وهو ما يفسر تباعد درجات الفصل الثاني عن المتوسط مقارنة بتقارب درجات الفصل الأول رغم تساوي المتوسطين."}, {"q": "حصل سبعة طلاب على الدرجات التالية في اختبار قصير: 4 – 9 – 2 – 7 – 5 – 9 – 6. أراد المعلم إيجاد القيمة التي تقع في منتصف البيانات بعد ترتيبها تصاعدياً لتمثل مستوى الطالب المتوسط في المجموعة. ما هي هذه القيمة؟", "options": ["5", "6", "7", "9"], "c": 1, "e": "بعد ترتيب الدرجات تصاعدياً: 2 – 4 – 5 – 6 – 7 – 9 – 9، وعددها فردي (7)، فإن الوسيط هو القيمة الواقعة في المنتصف وهي 6، وهذا هو المطلوب إيجاده وليس المتوسط الحسابي أو المنوال."}, {"q": "قبل بدء شرح درس عن الدورة الدموية، طلبت معلمة من طلابها أن يكتبوا في عمود أول ما يعرفونه مسبقاً عن الموضوع، وفي عمود ثانٍ الأسئلة التي يرغبون في معرفة إجابتها، على أن يعودوا بعد انتهاء الدرس لملء عمود ثالث بما تعلموه فعلياً. أي استراتيجية تعليمية تستخدمها المعلمة؟", "options": ["استراتيجية القبعات الست", "استراتيجية جدول التعلم KWL", "استراتيجية دورة التعلم", "استراتيجية التدريس التبادلي"], "c": 1, "e": "استراتيجية جدول التعلم KWL تعتمد على ثلاث مراحل: ماذا أعرف مسبقاً (K)، ماذا أريد أن أتعلم (W)، وماذا تعلمت في نهاية الدرس (L)، وهي منظم رسومي يسمح للطالب بالمشاركة الفعالة في عملية التعلم."}, {"q": "أثناء تطبيق معلم لاستراتيجية القبعات الست في مناقشة صفية حول قضية بيئية، طلب من مجموعة من الطلاب أن يعرضوا الحقائق والأرقام والمعلومات المتوفرة عن الموضوع فقط دون إبداء أي رأي شخصي أو مشاعر تجاهها. أي قبعة من قبعات التفكير الست يمثلها دور هذه المجموعة؟", "options": ["القبعة الحمراء", "القبعة السوداء", "القبعة البيضاء", "القبعة الخضراء"], "c": 2, "e": "القبعة البيضاء تمثل التفكير الحيادي القائم على عرض الحقائق والمعلومات والأرقام المتوفرة دون إبداء رأي أو مشاعر، بينما تمثل القبعة الحمراء المشاعر والعاطفة، والسوداء التفكير السلبي الناقد، والخضراء التفكير الإبداعي."}, {"q": "ضمن استراتيجية 4H في التدريس، حرص معلم على ربط موضوع الدرس بمشاعر الطلاب وقيمهم الروحية والإنسانية، وذلك من خلال قصص ومواقف تلامس وجدانهم قبل الانتقال إلى الجانب المعرفي البحت. أي عنصر من عناصر استراتيجية 4H يمثل هذا التوجه؟", "options": ["Head", "Heart", "Hand", "Heat"], "c": 1, "e": "يمثل عنصر Heart (القلب) في استراتيجية 4H إشراك العاطفة والروحانية والمشاعر في عملية التعلم، بينما يرتبط Head بالتعلم والمعرفة، وHand بالمشاركة والعطاء، وHeat بالأهمية التطبيقية والجو العام المحفز للتعلم."}, {"q": "خلال جلسة عصف ذهني لحل مشكلة تراكم النفايات في المدرسة، طلب المعلم من الطلاب طرح أكبر عدد ممكن من الأفكار مهما بدت غريبة أو غير عملية، مع التأكيد على عدم انتقاد أو تقييم أي فكرة أثناء الجلسة، على أن يتم فرز الأفكار وتقييمها لاحقاً. ما الهدف التربوي الأساسي من تأجيل النقد في هذه المرحلة؟", "options": ["لتوفير الوقت فقط", "لتشجيع الطلاقة في توليد الأفكار دون خوف من النقد", "لأن التقييم غير مهم في العصف الذهني", "لأن المعلم لا يستطيع تقييم كل الأفكار"], "c": 1, "e": "من أهم مبادئ العصف الذهني تأجيل النقد والتقييم أثناء توليد الأفكار، لتشجيع الطلاقة في إنتاج أكبر عدد من الأفكار بحرية دون خوف من الانتقاد، ثم يتم تقييمها وفرزها في مرحلة لاحقة."}, {"q": "قسم معلم طلابه إلى مجموعات صغيرة، وكلف كل مجموعة بجزء من موضوع الدرس، على أن يتعاون أفراد كل مجموعة معاً لفهم جزئهم ثم يشرحونه لبقية المجموعات لتحقيق فهم شامل للموضوع كاملاً لدى الجميع. أي استراتيجية تدريس يوظفها المعلم هنا بشكل رئيسي؟", "options": ["استراتيجية التعلم التعاوني", "استراتيجية لعب الأدوار", "استراتيجية المناظرة", "استراتيجية التعلم الذاتي المبرمج"], "c": 0, "e": "استراتيجية التعلم التعاوني تعتمد على تعاون الطلاب داخل مجموعات دراسية لتحقيق أهداف تعليمية مشتركة، ومن عناصرها الاعتماد المتبادل والمسؤولية الفردية، وهو ما يظهر في تعاون كل مجموعة لفهم جزئها ثم مشاركته مع الآخرين."}, {"q": "أثناء قراءته لنص علمي، توقف طالب من تلقاء نفسه ليطرح على نفسه أسئلة مثل: ماذا يعني هذا المصطلح؟ وكيف يرتبط بما تعلمته سابقاً؟ دون أن يوجهه المعلم لذلك. أي نوع من أنواع أسئلة استراتيجية التساؤل الذاتي يمارسه هذا الطالب؟", "options": ["أسئلة موجهة من المعلم", "أسئلة غير موجهة يصوغها الطالب بنفسه", "أسئلة اختبار موضوعية", "أسئلة مقالية حرة"], "c": 1, "e": "تنقسم أسئلة استراتيجية التساؤل الذاتي إلى نوعين: أسئلة موجهة يصوغها الطلاب بتوجيه من المعلم، وأسئلة غير موجهة يصوغها الطالب بنفسه دون توجيه، وهو ما ينطبق على هذا الطالب الذي طرح الأسئلة من تلقاء نفسه أثناء القراءة."}, {"q": "لاحظت معلمة أن طلاب فصلها يتفاوتون في مستوى فهمهم لموضوع الكسور، فقامت بتقديم أنشطة متعددة المستويات لنفس الدرس، وسمحت لكل طالب باختيار النشاط والوسيلة التي تناسب أسلوب تعلمه وقدراته، مع تنويع طرق التقييم أيضاً. أي منهج تربوي تطبقه المعلمة؟", "options": ["التعليم المدمج", "التعليم المتمايز", "التعليم المقلوب", "التعلم بالمحاكاة"], "c": 1, "e": "التعليم المتمايز هو منهج يهدف إلى تلبية الاحتياجات التعليمية المتنوعة لكل طالب من خلال تكييف المحتوى وتنويع طرق التدريس والتقييم المرن بما يتناسب مع أساليب التعلم المتعددة والفردية لكل طالب، وهذا ما تقوم به المعلمة."}, {"q": "صمم معلم برنامجاً تعليمياً إلكترونياً بحيث إذا أجاب الطالب إجابة صحيحة عن سؤال ينتقل مباشرة للإطار التالي في التسلسل الرئيسي، أما إذا أخطأ فإنه يُوجَّه إلى إطار علاجي يفسر له سبب الخطأ ويمنحه محاولات إضافية قبل العودة إلى المسار الرئيسي. أي نوع من أنواع برمجة التعلم الذاتي يمثله هذا التصميم؟", "options": ["البرمجة الخطية", "البرمجة التفريعية", "التعلم بالحقائب التعليمية", "التعلم بالحاسب الآلي عن طريق المحاكاة فقط"], "c": 1, "e": "البرمجة التفريعية تتصل فيها الإطارات بإطارات فرعية، فإذا اختار المتعلم إجابة صحيحة ينتقل للإطار التالي في التتابع الرئيسي، وإذا أخطأ يوجه إلى إطار علاجي يفسر له الخطأ ثم يعود بعده للمسار الرئيسي، وهو ما يصف تصميم هذا البرنامج بدقة."}, {"q": "يقوم معلم بتدريس جزء من محتوى المقرر من خلال منصة إلكترونية يتفاعل معها الطلاب في المنزل، بينما يخصص وقت الحصة الحضورية لأنشطة تطبيقية ومناقشات جماعية تعمق الفهم، بحيث يستفيد الطلاب من مزايا التعلم الإلكتروني والتعليم التقليدي معاً. أي نوع من أنواع التعليم الإلكتروني يمثله هذا الأسلوب؟", "options": ["التعلم الإلكتروني المتزامن فقط", "التعلم الإلكتروني غير المتزامن فقط", "التعليم المدمج", "التعليم الصفي المقلوب فقط"], "c": 2, "e": "التعليم المدمج هو نوع من أنواع التعليم الإلكتروني يتم من خلاله دمج التعليم الإلكتروني مع التعليم التقليدي، من خلال أنشطة للتعلم في المنزل وأنشطة أخرى للتعلم في الفصل، مما يمنح الطلاب مزايا الأسلوبين معاً."}, {"q": "بدلاً من شرح الدرس النظري داخل الفصل، طلب معلم من طلابه مشاهدة فيديو تعليمي قصير في المنزل يشرح المفهوم الأساسي، على أن يخصص وقت الحصة بالكامل لحل التمارين والأنشطة التطبيقية تحت إشرافه المباشر. أي استراتيجية تعليمية يطبقها هذا المعلم؟", "options": ["التعليم المدمج", "التعليم الصفي المقلوب", "التعلم الذاتي بالحقائب التعليمية", "استراتيجية دورة التعلم"], "c": 1, "e": "التعليم الصفي المقلوب يقوم على أن يشاهد المتعلم شرح الدرس في المنزل عبر الفيديو، بينما يُخصَّص وقت الحصة في اليوم التالي لحل التدريبات والأنشطة التطبيقية بمساعدة المعلم، وهو ما ينطبق تماماً على هذا الموقف."}, {"q": "شعر رجل بجوع شديد أثناء عمله، فتخيل الطعام ورغب فيه بشدة، إلا أنه لم يذهب لسرقته من أحد المحال، وانتظر حتى انتهاء دوامه ليشتري طعامه بنفسه من ماله الخاص. أي جزء من أجزاء الشخصية عند فرويد كان الأكثر تأثيراً في ضبط هذا السلوك وتوجيهه بطريقة واقعية؟", "options": ["الهو", "الأنا", "الأنا الأعلى فقط دون الأنا", "اللاوعي فقط"], "c": 1, "e": "الأنا هو القسم الذي يزاوج بين رغبات الهو ومتطلبات الأنا الأعلى بطريقة أكثر واقعية، فهو يسعى لتلبية حاجة الهو (الجوع) بطريقة يقبلها الأنا الأعلى (الشراء بدلاً من السرقة)، وهو ما يفسر سلوك هذا الرجل."}, {"q": "رضيع في شهوره الأولى يبكي كلما شعر بالجوع أو الانزعاج، ولاحظت والدته أنه عندما تستجيب لبكائه بسرعة وتلبي احتياجاته باستمرار، يصبح أكثر هدوءاً واستقراراً، بينما إذا تأخرت في الاستجابة له بشكل متكرر يظهر عليه القلق والتوتر. حسب نظرية إريكسون، أي مرحلة من مراحل النمو النفسي الاجتماعي يمر بها هذا الرضيع؟", "options": ["الثقة مقابل عدم الثقة", "الاستقلالية مقابل الشك", "المبادرة مقابل الشعور بالذنب", "الاجتهاد مقابل الشعور بالنقص"], "c": 0, "e": "تمتد مرحلة الثقة مقابل عدم الثقة عند إريكسون من الميلاد حتى نهاية العام الأول تقريباً، وفيها يطور الرضيع شعوراً بالثقة في العالم من حوله إذا استجاب له من يرعاه باستمرار وبسرعة، بينما يشعر بعدم الثقة والقلق إذا كانت الاستجابة له غير منتظمة."}, {"q": "بعد محاولات عديدة فاشلة لحل لغز رياضي معقد، توقف طالب فجأة عن المحاولة العشوائية، وبعد لحظات من التأمل في العناصر المتاحة أمامه، أدرك فجأة العلاقة بينها ووصل إلى الحل الصحيح دفعة واحدة دون تدرج تدريجي. أي مفهوم من مفاهيم نظرية الجشطلت يفسر هذا الموقف؟", "options": ["التعزيز الإيجابي", "الاستبصار", "التعلم بالمحاولة والخطأ", "التعلم بالتكرار الآلي"], "c": 1, "e": "الاستبصار عند نظرية الجشطلت هو إدراك العالقات الموجودة في الموقف المشكل والوصول إلى الحل المناسب دفعة واحدة، وذلك بعد إعادة تنظيم إدراكي للعناصر المتاحة، وهو ما حدث مع الطالب عندما توقف عن المحاولة العشوائية وأدرك الحل فجأة."}, {"q": "لاحظ معلم أن أحد طلابه يطرح باستمرار حلولاً غير مألوفة للمشكلات الصفية، ويستطيع توليد عدد كبير من الأفكار المختلفة حول الموضوع الواحد في وقت قصير، كما تتميز أفكاره بالجدة وعدم الشيوع بين زملائه. أي فئة من السمات التي يمكن من خلالها التعرف على الطالب الموهوب تظهر بوضوح في هذا الطالب؟", "options": ["السمات القيادية", "السمات التعليمية", "السمات الإبداعية", "السمات الدافعية فقط"], "c": 2, "e": "تشمل السمات الإبداعية القدرة على توليد عدد كبير من الأفكار (الطلاقة)، وإنتاج أفكار متنوعة (المرونة)، وإنتاج أفكار جديدة غير شائعة (الأصالة)، وهي ما يظهر بوضوح في سلوك هذا الطالب عند طرحه لحلول غير مألوفة ومتعددة."}, {"q": "يفضل أحد الطلاب أن يستمع لشرح المعلم مباشرة أو عبر تسجيل صوتي، ويستطيع أن يتذكر كلمات الأغاني بسهولة بعد سماعها مرة واحدة، ويطلب غالباً من المعلم إعادة الشرح شفهياً بدلاً من قراءة التعليمات المكتوبة بنفسه. أي نمط من أنماط التعلم يناسب هذا الطالب أكثر؟", "options": ["النمط البصري", "النمط السمعي", "النمط الحسي الحركي", "لا ينطبق عليه أي نمط محدد"], "c": 1, "e": "نمط التعلم السمعي يفضل أصحابه الاستماع إلى المعلومات، ولديهم القدرة على تذكر الكلمات المسموعة كالأغاني بسهولة، ويفضلون أخذ التعليمات شفوياً بدلاً من قراءتها مكتوبة، وهو ما ينطبق تماماً على هذا الطالب."}]
+;
+const TOTAL_TIME = 24;
+
+let state = {};
+
+function shuffleArray(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function buildQuizList(){
+  const shuffledQuestions = shuffleArray(QUESTIONS);
+  return shuffledQuestions.map(q=>{
+    const order = shuffleArray([0,1,2,3]);
+    const options = order.map(i=>q.options[i]);
+    const correct = order.indexOf(q.c);
+    return {q:q.q, options, c:correct, e:q.e};
+  });
+}
+
+const homeView = document.getElementById('homeView');
+const quizView = document.getElementById('quizView');
+const resultsView = document.getElementById('resultsView');
+
+function startQuiz(){
+  state = {list: buildQuizList(), idx:0, answers:[], timer:null, timeLeft:TOTAL_TIME, locked:false};
+  homeView.classList.add('hidden');
+  resultsView.classList.add('hidden');
+  quizView.classList.remove('hidden');
+  renderQuestion();
+}
+document.getElementById('startBtn').addEventListener('click', startQuiz);
+
+function toArabicNum(n){
+  const map = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  return String(n).split('').map(d=> map[+d] ?? d).join('');
+}
+
+function renderQuestion(){
+  clearInterval(state.timer);
+  state.timeLeft = TOTAL_TIME;
+  state.locked = false;
+  const q = state.list[state.idx];
+  const total = state.list.length;
+
+  document.getElementById('qNum').textContent = `السؤال ${toArabicNum(state.idx+1)} من ${toArabicNum(total)}`;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('progressFill').style.width = `${(state.idx/total)*100}%`;
+  document.getElementById('progressLabel').textContent = `تقدمك في الاختبار: ${state.idx} من ${total}`;
+
+  const optsWrap = document.getElementById('qOptions');
+  optsWrap.innerHTML='';
+  q.options.forEach((opt,i)=>{
+    const b = document.createElement('div');
+    b.className='opt';
+    b.innerHTML = `<span class="bullet">${['أ','ب','ج','د'][i]}</span><span>${opt}</span>`;
+    b.addEventListener('click', ()=> selectAnswer(i));
+    optsWrap.appendChild(b);
+  });
+
+  const explain = document.getElementById('qExplain');
+  explain.classList.remove('show');
+  explain.innerHTML='';
+  document.getElementById('nextBtn').style.display='none';
+
+  startTimer();
+}
+
+function getCss(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+
+function startTimer(){
+  const ring = document.getElementById('timerRing');
+  const R = 27, C = 2*Math.PI*R;
+  ring.style.strokeDasharray = C;
+  updateRing(1);
+  document.getElementById('timerNum').textContent = state.timeLeft;
+
+  state.timer = setInterval(()=>{
+    state.timeLeft--;
+    document.getElementById('timerNum').textContent = state.timeLeft;
+    updateRing(state.timeLeft/TOTAL_TIME);
+    if(state.timeLeft<=0){
+      clearInterval(state.timer);
+      selectAnswer(-1);
+    }
+  },1000);
+
+  function updateRing(frac){
+    ring.style.strokeDashoffset = C*(1-frac);
+    ring.style.stroke = frac>0.5 ? getCss('--good') : (frac>0.25 ? getCss('--gold') : getCss('--bad'));
+  }
+}
+
+function selectAnswer(choice){
+  if(state.locked) return;
+  state.locked = true;
+  clearInterval(state.timer);
+  const q = state.list[state.idx];
+  state.answers.push({choice, correct:q.c});
+
+  const opts = document.querySelectorAll('#qOptions .opt');
+  opts.forEach((el,i)=>{
+    el.classList.add('disabled');
+    if(i===q.c) el.classList.add('correct');
+    if(choice===i && i!==q.c) el.classList.add('wrong');
+  });
+
+  const explain = document.getElementById('qExplain');
+  explain.innerHTML = `<b>الشرح:</b> ${q.e}`;
+  explain.classList.add('show');
+
+  document.getElementById('nextBtn').style.display='inline-flex';
+}
+
+document.getElementById('nextBtn').addEventListener('click', ()=>{
+  if(state.idx < state.list.length-1){
+    state.idx++;
+    renderQuestion();
+  }else{
+    showResults();
+  }
+});
+
+document.getElementById('quitLink').addEventListener('click', ()=>{
+  clearInterval(state.timer);
+  quizView.classList.add('hidden');
+  resultsView.classList.add('hidden');
+  homeView.classList.remove('hidden');
+});
+
+function showResults(){
+  clearInterval(state.timer);
+  quizView.classList.add('hidden');
+  resultsView.classList.remove('hidden');
+
+  let correct=0, wrong=0, skip=0;
+  state.answers.forEach(a=>{
+    if(a.choice===-1) skip++;
+    else if(a.choice===a.correct) correct++;
+    else wrong++;
+  });
+  const total = state.list.length;
+  const pct = Math.round((correct/total)*100);
+
+  document.getElementById('scorePct').textContent = pct+'%';
+  document.getElementById('scoreWord').textContent = pct>=85 ? 'ممتاز' : pct>=70 ? 'جيد جدًا' : pct>=50 ? 'مقبول' : 'حاول مرة أخرى';
+  document.getElementById('statCorrect').textContent = correct;
+  document.getElementById('statWrong').textContent = wrong;
+  document.getElementById('statSkip').textContent = skip;
+
+  renderReview();
+}
+
+function renderReview(){
+  const reviewList = document.getElementById('reviewList');
+  reviewList.innerHTML = '<h3>مراجعة الإجابات</h3>';
+  state.list.forEach((q,i)=>{
+    const a = state.answers[i];
+    const ok = a.choice===a.correct;
+    const div = document.createElement('div');
+    div.className = 'rev-item ' + (ok?'ok':'no');
+    div.innerHTML = `
+      <div class="rq">${toArabicNum(i+1)}. ${q.q}</div>
+      <div class="ra">إجابتك: ${a.choice===-1 ? '⏱ لم تتم الإجابة (انتهى الوقت)' : q.options[a.choice]}</div>
+      ${!ok ? `<div class="ra">الإجابة الصحيحة: ${q.options[q.c]}</div>`:''}
+      <div class="re"><b>الشرح:</b> ${q.e}</div>
+    `;
+    reviewList.appendChild(div);
+  });
+}
+
+document.getElementById('retryBtn').addEventListener('click', startQuiz);
+document.getElementById('homeBtn').addEventListener('click', ()=>{
+  resultsView.classList.add('hidden');
+  homeView.classList.remove('hidden');
+});
+
+document.getElementById('homeFloat').addEventListener('click', ()=>{
+  clearInterval(state.timer);
+  quizView.classList.add('hidden');
+  resultsView.classList.add('hidden');
+  homeView.classList.remove('hidden');
+});
+</script>
+</body>
+</html>
